@@ -271,7 +271,7 @@ export type UserScalarWhereWithAggregatesInput = {
 export type UserCreateInput = {
   email: string
   password: string
-  role: $Enums.Role
+  role?: $Enums.Role
   doctor?: Prisma.DoctorCreateNestedOneWithoutUserInput
 }
 
@@ -279,7 +279,7 @@ export type UserUncheckedCreateInput = {
   id?: number
   email: string
   password: string
-  role: $Enums.Role
+  role?: $Enums.Role
   doctorId?: number | null
 }
 
@@ -302,7 +302,7 @@ export type UserCreateManyInput = {
   id?: number
   email: string
   password: string
-  role: $Enums.Role
+  role?: $Enums.Role
   doctorId?: number | null
 }
 
@@ -406,14 +406,14 @@ export type NullableIntFieldUpdateOperationsInput = {
 export type UserCreateWithoutDoctorInput = {
   email: string
   password: string
-  role: $Enums.Role
+  role?: $Enums.Role
 }
 
 export type UserUncheckedCreateWithoutDoctorInput = {
   id?: number
   email: string
   password: string
-  role: $Enums.Role
+  role?: $Enums.Role
 }
 
 export type UserCreateOrConnectWithoutDoctorInput = {
