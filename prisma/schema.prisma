@@ -18,6 +18,7 @@ enum Role {
   RECEPCIONISTA
   MEDICO
   GERENCIA
+  PACIENTE
 }
 
 model Specialty {
@@ -67,7 +68,7 @@ model User {
   id       Int    @id @default(autoincrement())
   email    String @unique
   password String
-  role     Role
+  role     Role   @default(PACIENTE)
 
   doctorId Int?    @unique @map("doctor_id")
   doctor   Doctor? @relation(fields: [doctorId], references: [id])

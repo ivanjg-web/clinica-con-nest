@@ -1,6 +1,10 @@
 import { Role } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  Injectable,
+  UnauthorizedException,
+  ForbiddenException,
+} from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
@@ -8,8 +12,32 @@ import jwt from 'jsonwebtoken';
 export class AuthService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async register(email: string, password: string, role: Role) {
+  async register(email: string, password: string) {
     const passwordHash = await bcrypt.hash(password, 10);
+    return this.prisma.user.create({
+      data: { email, password: passwordHash, role: Role.PACIENTE },
+      select: { id: true, email: true, role: true },
+    });
+  }
+
+  async registerAdmin(
+    email: string,
+    password: string,
+    role: Role,
+    creatorRole: Role,
+  ) {
+    if (creatorRole === Role.RECEPCIONISTA && role !== Role.MEDICO) {
+      throw new ForbiddenException(
+        'El rol RECEPCIONISTA solo puede registrar médicos',
+      );
+    }
+
+    if (creatorRole !== Role.RECEPCIONISTA && creatorRole !== Role.GERENCIA) {
+      throw new ForbiddenException('No tienes permiso para registrar usuarios');
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
     return this.prisma.user.create({
       data: { email, password: passwordHash, role },
       select: { id: true, email: true, role: true },

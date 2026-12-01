@@ -21,7 +21,8 @@ export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof Appointm
 export const Role = {
   RECEPCIONISTA: 'RECEPCIONISTA',
   MEDICO: 'MEDICO',
-  GERENCIA: 'GERENCIA'
+  GERENCIA: 'GERENCIA',
+  PACIENTE: 'PACIENTE'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
