@@ -13,7 +13,7 @@ export class CitasService {
   async create(data: {
     patientId: number;
     doctorId: number;
-    scheduledAt: Date;
+    scheduledAt: string;
   }) {
     const paciente = await this.pacienteService.findOne(data.patientId);
     if (!paciente) throw new NotFoundException('El paciente no existe');
@@ -22,7 +22,7 @@ export class CitasService {
       data: {
         patientId: data.patientId,
         doctorId: data.doctorId,
-        scheduledAt: data.scheduledAt,
+        scheduledAt: new Date(data.scheduledAt),
         status: AppointmentStatus.PROGRAMADA,
       },
     });
