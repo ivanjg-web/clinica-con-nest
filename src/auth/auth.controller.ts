@@ -6,6 +6,7 @@ import { RolesGuard } from './guards/roles.guard.js';
 import { Public } from './decorators/public.decorator.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
@@ -17,6 +18,7 @@ export class AuthController {
     return this.authService.register(body.email, body.password);
   }
 
+  @ApiBearerAuth()
   @UseGuards(RolesGuard)
   @Roles('RECEPCIONISTA', 'GERENCIA')
   @Post('register-admin')
